@@ -16,8 +16,13 @@ A standalone event-management platform for CVMU Gyanotsav. This repository is in
 ## Stack
 
 - React + TypeScript + Vite
+- Tailwind CSS-ready styling and Lucide icon system
 - Supabase (dedicated Gyanotsav project: Auth, Postgres, Storage and Edge Functions)
 - Vercel deployment at https://gyanotsav.shahdhairyah.in
+
+## Database
+
+SQL migrations are in `supabase/migrations/`. Apply them only after creating the dedicated Gyanotsav Supabase project. The schema is separate from EntryGo. Registration, approval, pass issuance and gate-scan RPCs are defined in the workflow migration. Payment-provider checkout and webhook secrets must be configured server-side before paid registration can be enabled.
 
 ## Local development
 
