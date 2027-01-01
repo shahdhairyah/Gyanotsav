@@ -1,6 +1,23 @@
-# CVMU Gyanotsav 5.0
+# CVMU Gyanotsav — Independent Event Platform
 
-Dedicated event website for CVMU Gyanotsav, built with React, Vite and Tailwind CSS. Registration and pass operations are handled by the existing EntryGo platform; this repository does not create a second registration database.
+A standalone event-management platform for CVMU Gyanotsav. This repository is intentionally independent from EntryGo: no EntryGo source, database, APIs, authentication, payment flows or gate operations are used or modified.
+
+## Platform modules
+
+- Public event website and CMS-managed announcements
+- Attendee registration, team registration and member management
+- Registration review, automatic/manual approval and waitlists
+- Pass categories, individual QR credentials and session entitlements
+- Payment integration and reconciliation
+- Attendee portal, staff portal and role-based admin dashboard
+- QR gate scanning, session attendance and duplicate-scan protection
+- Reports, exports, audit history and notification workflows
+
+## Stack
+
+- React + TypeScript + Vite
+- Supabase (dedicated Gyanotsav project: Auth, Postgres, Storage and Edge Functions)
+- Vercel deployment at https://gyanotsav.shahdhairyah.in
 
 ## Local development
 
@@ -12,12 +29,11 @@ npm run dev
 
 ## Environment
 
-- `VITE_ENTRYGO_URL` — EntryGo public URL (defaults to https://entrygo.live)
-- `VITE_SUPABASE_URL` — existing EntryGo Supabase project URL
-- `VITE_SUPABASE_ANON_KEY` — publishable/anon key for public read-only content only
+- `VITE_SUPABASE_URL` — dedicated Gyanotsav Supabase project URL
+- `VITE_SUPABASE_ANON_KEY` — Gyanotsav publishable/anon key
 
-Never put a Supabase service-role key in browser environment variables.
+Never expose a Supabase secret or service-role key in browser code. Privileged operations must run in Edge Functions with server-side secrets.
 
 ## Deployment
 
-Deploy the Vite app to Vercel. Add the subdomain `gyanotsav.shahdhairyah.in` to the Vercel project and configure its DNS CNAME as instructed by Vercel.
+Deploy the Vite app to Vercel. Add `gyanotsav.shahdhairyah.in` as a domain in the Vercel project and configure the DNS record exactly as Vercel instructs. DNS and deployment are separate from the GitHub source repository.
